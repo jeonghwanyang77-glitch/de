@@ -6,5 +6,24 @@
 - 도커파일, 패키지문서, 도커 컴포즈 파일 위치
 - 명령
 ```
+# 생성
+docker compose up -d --build
+# 삭제
+docker compose down
+```
 
+- 대시보드 접속
+```
+http://localhost:8080
+```
+
+- ID : admin
+- 비번 확인
+```
+    docker compose exec airflow cat /opt/airflow/simple_auth_manager_passwords.json.generated
+```
+
+- 로컬PC(호스트PC, 개발PC)
+```
+    pip install apache-airflow-providers-amazon boto3>=1.35
 ```
