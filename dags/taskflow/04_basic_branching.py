@@ -48,9 +48,9 @@ def basic_branching():
     start = EmptyOperator(task_id="start")
     skip  = EmptyOperator(task_id="skip")
     end   = EmptyOperator(
-        task_id     = "end",
+        task_id      = "end",
         # 상위 task중 실패는 없고, 최소 하나 성공이면 실행됨
-        TriggerRule = TriggerRule.NONE_FAILED_MIN_ONE_SUCCESS
+        trigger_rule = TriggerRule.NONE_FAILED_MIN_ONE_SUCCESS
     )
     branch  = choice_branch()
     process = run_process()
