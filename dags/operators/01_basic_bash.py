@@ -46,7 +46,7 @@ def basic_bash():
     # 2-1-3. 메시지 출력 task
     t3 = BashOperator(
         task_id      = "echo_print",
-        bash_command = "ehco 'hello airflow task'"
+        bash_command = "echo 'hello airflow task'"
     )
 
     # 2-2. 의존성 부여, task 실행 순서 정의
