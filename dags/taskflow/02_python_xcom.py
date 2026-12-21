@@ -2,6 +2,8 @@
 Python 작업(task), XCom을 통한 task간 데이터 공유/전달, Context 이해
 XCom은 ti에 의해 작성(반환값)될 수 있고, 다른 task에서 참조하여 데이터를 획득할 수 있다 => task간 데이터 전달
 이런 공간을 총괄 관리하는 곳이 Context라고 한다. Airflow는 task 실행에 대한 전체 관리 공간 Context를 제공함
+- ds, ds_nodash를 통해서 ti의 실행 날짜 정보를 획득할 수 있다.
+- run_id등에는 시/분/초 정보도 들어있다, 단 tz 조정 필요함
 '''
 # 1. 모듈 가져오기
 from datetime import timedelta
