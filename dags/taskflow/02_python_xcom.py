@@ -35,7 +35,7 @@ def basic_bash():
         # Context 조회
         context = get_current_context() # ti의 내부정보, 메타정보 접근가능
         # 내부 정보 접근
-        t1      = context["ti"] # 현재 task instance 참조값 획득
+        ti      = context["ti"] # 현재 task instance 참조값 획득
         run_id  = context["run_id"] # DAG Run의 고유 식별 문자열
         # 논리적 날짜 조회 or 시작 날짜
         base_date = context.get("logical_date") or context["dag_run"].start_date
