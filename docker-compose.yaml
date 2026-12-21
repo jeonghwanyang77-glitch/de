@@ -33,7 +33,7 @@ services:
     image: mysql:8.0
     container_name: airflow-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD:  root
       MYSQL_DATABASE: my_datawarehouse
     ports:
       - "3306:3306"
@@ -42,3 +42,4 @@ services:
 
 volumes:
   airflow-data:
+  mysql-db-volume:
