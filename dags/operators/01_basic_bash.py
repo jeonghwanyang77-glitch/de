@@ -32,6 +32,25 @@ default_args = {
         tags         = ["bash", "basic", "operator"] # DAG 검색하기 위한 태그
 )
 def basic_bash():
+    # 2-1. TASK 정의 - 오퍼레이터 중심 코드
+    # 2-1-1. 시간출력 task
+    t1 = BashOperator(
+        task_id      = "date_print",
+        bash_command = "date"
+    )
+    # 2-1-2. 5초간 잠시 대기 task
+    t2 = BashOperator(
+        task_id      = "sleep",
+        bash_command = "sleep 5"
+    )
+    # 2-1-3. 메시지 출력 task
+    t3 = BashOperator(
+        task_id      = "echo_print",
+        bash_command = "ehco 'hello airflow task'"
+    )
+
+    # 2-2. 의존성 부여, task 실행 순서 정의
+    t1 >> t2 >> t3
     pass
 
 # 3. @dag가 연결된 함수를 호출함으로써 DAG 객체 생성
