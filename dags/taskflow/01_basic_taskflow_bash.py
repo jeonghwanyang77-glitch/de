@@ -1,0 +1,45 @@
+'''
+airflow 3.x task flow 중심
+'''
+# 1. 모듈 가져오기
+from datetime import timedelta
+import pendulum
+# 3.x 기준 dag, task를 sdk로 통해서 획득(경로)
+from airflow.sdk import dag, task
+
+default_args = {
+    "owner"           : "ai-cp2-08",
+    "depends_on_past" : False,
+    "retries"         : 1,
+    "retry_delay"     : timedelta(minutes=5),
+}
+
+# 2. dag 정의
+@dag(
+        dag_id       = "01_basic_taskflow_bash", # 고유한 값(dag들 간에)
+        description  = "Task flow 기반으로 구성", # dag 설명
+        default_args = default_args,
+        schedule     = "@daily",
+        start_date   = pendulum.datetime(2026, 12, 20, tz="Asia/Seoul"),
+        catchup      = False,
+        tags         = ["bash", "taskflow"] # DAG 검색하기 위한 태그
+)
+def basic_bash():
+    # 2-1. TASK 정의 - taskflow 사용
+    # 2-1-1. 시간출력 task
+    
+    # 2-1-2. 5초간 잠시 대기 task
+    
+    # 2-1-3. 메시지 출력 task
+    
+    # 2-2. task 생성
+    t1 = date_print()
+    t2 = sleep()
+    t3 = echo_print()
+
+    # 2-3. 의존성 부여, task 실행 순서 정의
+    t1 >> t2 >> t3
+    pass
+
+# 3. @dag가 연결된 함수를 호출함으로써 DAG 객체 생성
+bash_dag = basic_bash()
