@@ -122,7 +122,7 @@ def json_to_csv( json_path ):
     # 3. df로 구성 -> csv 저장
     # ../../../xxxx.csv
     csv_path = json_path.with_suffix(".csv") # 확장자 교체
-    df       = pd.DataFrame( rows, columns=COLS ).to_csv( csv_path, index=False )
+    pd.DataFrame( rows, columns=COLS ).to_csv( csv_path, index=False )
 
     # 5. csv 경로 반환
     return str(csv_path)
