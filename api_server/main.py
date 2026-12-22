@@ -65,7 +65,7 @@ def predict( users : List[ReqData] ): # 요청 구조 정의됨
     for user in users:
         result_dict = {}
         # 2-1. 고객 1명 정보에 대한 평가 진행 -> 임의의 공식 제공
-        credit_score = min( random.randint(300, 600) + (user.income//1000) * 10, 900)
+        credit_score = min( random.randint(300, 600) + ((user.income//1000) * 10), 900)
         
         if credit_score >= 980:
           grade = "S"
