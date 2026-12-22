@@ -2,7 +2,7 @@ from datetime import timedelta
 import pendulum
 from airflow.sdk import dag, task, get_current_context
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
-from common.sensor import CREATE_SENSOR_TABLE
+from common.sensor import CREATE_SENSOR_TABLE, load_csv
 
 KST = pendulum.timezone("Asia/Seoul") # 한국 표준시
 
@@ -32,10 +32,11 @@ def multi_dag_3_load():
     @task(task_id="load")
     def load():
         # csv_path 획득
-        
-        # 저장
+        context  = get_current_context()
+        csv_path = context["dag_run"].conf["csv_path"]
 
-        pass
+        # 저장
+        load_csv( csv_path )
 
     create_table >> load()
 
