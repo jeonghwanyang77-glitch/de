@@ -11,7 +11,7 @@ import pendulum
 from airflow.sdk import dag, task, get_current_context
 # SQL 관련 오퍼레이터 획득
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
-from common.sensor import CREATE_SENSOR_TABLE, extract_rows, transform_rows
+from common.sensor import CREATE_SENSOR_TABLE, extract_rows, transform_rows, load_rows
 # import common.sensor as cs
 # cs.extract_rows()
 
@@ -50,17 +50,17 @@ def mysql_etl():
         # 획득한 데이터를 변환처리(전처리)하여 화씨데이터 구성
         return transform_rows( rows )
 
-    # @task()
-    # def load( rows ):
-    #     pass
+    @task(task_id="load")
+    def load( processed ):
+        load_rows( processed )
 
     # 3-2. TASK 생성 (하이브리드 방식, taskflow + operator)
     raw = extract()
     processed = transform( raw ) # XCom 사용
-    # load( processed ) # XCom 사용
+    load( processed ) # XCom 사용
 
     # 3-3. TASK 의존성(수행순서)
-    # create_table >> extract() >> transform() >> load()
+    create_table >> extract() >> transform() >> load()
     create_table >> raw
 
 # 4. DAG 생성
