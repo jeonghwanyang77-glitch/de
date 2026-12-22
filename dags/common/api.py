@@ -47,11 +47,15 @@ def init():
         )
     print("합성 고객 더미 데이터 입력 완료")
 
-# 고객 정보 추출
+# 고객 정보 추출 -> 반환
+# select * from demo_credit_users limit 3
 def extract():
-    pass
+    hook = MySqlHook(mysql_conn_id=MYSQL_CONN_ID)
+    rows = hook.get_records("select * from demo_credit_users limit 3;")
+    print( rows )
+    return rows
 
-# 신용 평가 진행
+# 신용 평가 진행 -> 반환
 def transform( users ):
     pass
 
