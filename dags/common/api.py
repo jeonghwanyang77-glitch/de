@@ -61,7 +61,18 @@ def extract():
 
 # 신용 평가 진행 -> 반환
 def transform( users ):
-    pass
+    # users : [{}, {}, ...] => 문자열로 구성 (객체 직렬화)
+    # 요청 객체 준비
+    request = Request(
+        url     = API_SERVICE_URL,
+        data    = json.dumps(users).encode("utf-8"),   # 데이터를 문자열화하여 세팅
+        headers = {"Content-Type":"application/json"}, # 데이터가 json임을 서버측에게 알려줌
+        method  = "POST"
+    )
+
+    # 전송 -> I/O -> 예외상황 발생할 수 있다, close() 닫기를 반드시 해야한다 -> 자동 close() 처리하는 문법 => with
+    with urlopen( request, timeout = 10 ) as res:
+        return json.load( res ) # 객체 역직렬화 (응답의 결과 -> 문자열 -> [{}, {}, ...])
 
 # 신용 평가 내용 고객 데이터에 반영(업데이트)
 def load( results ):
