@@ -34,11 +34,14 @@ DUMMY_USERS = [
 def init():
     pass
 
+# 고객 정보 추출
 def extract():
     pass
 
+# 신용 평가 진행
 def transform( users ):
     pass
 
+# 신용 평가 내용 고객 데이터에 반영(업데이트)
 def load( results ):
     pass
