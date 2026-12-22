@@ -102,7 +102,7 @@ def save_json( rows, context ):
     path.parent.mkdir(parents=True, exist_ok=True)
 
     # 파일 생성
-    path.write_text( json.dumps(rows, indent=2), encoding="utf-8" )
+    path.write_text( json.dumps(rows, indent=2), encoding="utf-8")
 
     # 경로 반환
     return str(path)
