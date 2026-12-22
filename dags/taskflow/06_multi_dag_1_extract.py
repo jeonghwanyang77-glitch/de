@@ -24,16 +24,17 @@ KST = pendulum.timezone("Asia/Seoul") # 한국 표준시
 def multi_dag_1_extract():
     # 3-1. extract 후 json 저장 후 저장 경로 xcom에 등록
     @task(task_id="extract")
-        def extract():
-            c = get_current_context()
-            # extract 처리
-            rows = extract_rows(c)
-            # json 저장
-            path = save_json( rows, c )
-            # 저장 경로 xcom에 등록
-            return path
+    def extract():
+        c = get_current_context()
+        # extract 처리
+        rows = extract_rows(c)
+        # json 저장
+        path = save_json( rows, c )
+        # 저장 경로 xcom에 등록
+        return path
 
     # 3-2. TriggerDagRunOperator를 이용하여 다음 DAG 가동
+    extract()
     pass
 
 multi_dag_1_extract()

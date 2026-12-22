@@ -96,13 +96,13 @@ DATA_DIR = Path("/opt/airflow/data") # data 폴더가 없으면 생성됨(즉시
 # [{}, {}, ...] => json 파일 저장
 def save_json( rows, context ):
     # 저장 경로 구성 (dag별, run_id별로 관리하도록 구성)
-    path = DATA_DIR / context["dag"].dag_id / context["dag"].run_id / "sensor.json"
+    path = DATA_DIR / context["dag"].dag_id / context["run_id"] / "sensor.json"
 
     # 디렉토리 구성
     path.parent.mkdir(parents=True, exist_ok=True)
 
     # 파일 생성
-    path.write.text( json.dumps(rows, indent=2), encoding="utp-8" )
+    path.write_text( json.dumps(rows, indent=2), encoding="utf-8" )
 
     # 경로 반환
     return str(path)
