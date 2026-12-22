@@ -110,6 +110,7 @@ def save_json( rows, context ):
     return str(path)
 
 def json_to_csv( json_path ):
+    # ../../../xxxx.json
     json_path = Path( json_path )
 
     # 1. json_path 경로에 있는 json 파일 경로 -> list[dict]
@@ -118,13 +119,10 @@ def json_to_csv( json_path ):
     # 2. transform_rows() 처리 : 화씨 세팅
     rows = transform_rows( rows )
 
-    # 3. df로 구성
-    df = pd.DataFrame( rows, columns=COLS )
-    print( df )
-
-    # 4. csv 저장
-
+    # 3. df로 구성 -> csv 저장
+    # ../../../xxxx.csv
+    csv_path = json_path.with_suffix(".csv") # 확장자 교체
+    df       = pd.DataFrame( rows, columns=COLS ).to_csv( csv_path, index=False )
 
     # 5. csv 경로 반환
-    return "csv 경로"
-    pass
+    return str(csv_path)
