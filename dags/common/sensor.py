@@ -85,3 +85,14 @@ def load_rows( rows ):
     print(f"load 처리 완료 : {len(rows)}건 처리")
     
     pass
+
+# 경로 구성등 관리 전문 라이브러리 사용
+from pathlib import Path
+
+# 데이터 저장위치 지정. 컨테이너를 고려하여 위치 지정 -> 호스트PC와 공유되어 노출됨
+DATA_DIR = Path()
+
+# [{}, {}, ...] => json 파일 저장
+def save_json( rows ):
+    # 임시경로 반환
+    return "경로"

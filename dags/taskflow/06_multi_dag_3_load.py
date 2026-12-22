@@ -19,6 +19,9 @@ KST = pendulum.timezone("Asia/Seoul") # 한국 표준시
         tags         = ["multi-dag", "etl"] # 수정
 )
 def multi_dag_3_load():
+    # 3-1. SQLExecuteQueryOperator를 이용하여 테이블 생성(없다면)
+    
+    # 3-2. load 처리 (csv로부터 데이터를 획득)
     pass
 
 multi_dag_3_load()
