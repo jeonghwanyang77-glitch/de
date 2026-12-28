@@ -13,6 +13,9 @@ from airflow.providers.amazon.aws.transfers.local_to_s3 import LocalFilesystemTo
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 
 # 2. 전역변수
+KST = pendulum.timezone("Asia/Seoul") # 한국 표준시
+# aws 관련 상수 정의
+AWS_CONN_ID = "aws_dafault"           # airflow에서 aws 연동 시 필요한 커넥션 정보
 
 # 3. DAG 정의
     # 3-1. TASK 정의
