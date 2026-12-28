@@ -168,7 +168,6 @@ malformed_json
 
 # 로그 발생기 + 데이터 파이프라인 연결
 ```
-```
               Data Source Simulator
               Fargate + Python/Faker /  E`L`K, E`F`K
                       │ <- (다양한 출력 방향으로 전개)
@@ -191,4 +190,7 @@ File/Batch         AWS Stream       Event Stream
                   │
     Athena / OpenSearch / BI    <- 데이터를 필요로 하는 고객에게 전달
 ```
+- 간략
+```
+Fargate(python + ecs등) -> Kinesis -> Firehose -> S3(Bronze Layer)
 ```
