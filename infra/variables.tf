@@ -1,9 +1,11 @@
-terraform {
-  required_version = ">=1.10"
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~>6.0"
-    }
-  }
+variable "aws_region" {
+  default     = "ap-southeast-1"
+  description = "AWS내 구성된 인프라의 리전"
+  type        = string
+}
+
+variable "project_name" {
+  default     = "ai-cp2-08-loggen"
+  description = "리소스에 적용할 프로젝트명"
+  type        = string
 }
