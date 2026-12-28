@@ -45,9 +45,9 @@ def aws_s3_consumer():
         bucket_name = BUCKET_NAME,
         aws_conn_id = AWS_CONN_ID,
         # 센싱에 대한 인터벌등 세팅
-        mods          = "reschedule",   # 확인 간격 동안 스케줄 재할당
+        mode          = "reschedule",   # 확인 간격 동안 스케줄 재할당
         poke_interval = 10,             # 10초 간격 객체 확인
-        timeout       = 60 * 10,        # 최장 대기 10분
+        timeout       = 60*10,        # 최장 대기 10분
     )
     # 센서에 잡힌 객체 읽기
     @task
@@ -63,7 +63,10 @@ def aws_s3_consumer():
 
     # 해당 객체 삭제 -> 최초 상태를 유지 -> 센서 작동 준비
     delete_data = S3DeleteObjectsOperator(
-        task_id = "delete_data"
+        task_id     = "delete_data",
+        keys        = [S3_KEY],
+        bucket      = BUCKET_NAME,
+        aws_conn_id = AWS_CONN_ID,
     )
 
     # 3-2. 의존성
