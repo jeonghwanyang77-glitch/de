@@ -117,11 +117,23 @@ Fargate(python+ecs등) -> Kinesis -> firehose -> S3(Bronze Layer)
 
 # 구동
 # cmd
+```
 .\scripts\run-local.bat [domain] [duration] [rps] [corruption] [output] [time_scale]
 ./scripts/run-local.sh [domain] [duration] [rps] [corruption] [output] [time_scale]
+```
 
 # 샘플 (금융, 60초동안 발생, 초당 5건 발생, 오염데이터 2% 발생, 출력은 both(표준출력, 파일), 스케일 1)
+```
 .\scripts\run-local.bat finance 60 5 0.02 both 1
+```
+
+- setup.bat|sh
+  - run-generator.bat|sh 위해서 사전 세팅
+  - Docker 기반 구동 후 진행
+  - 인프라 구성(테라폼), 이미지(로그 제너레이터 포함) 도커로 생성 > 푸시
+
+- run-generator.bat|sh
+  - fargate로 로그 생성 내용
 
 # 로그 제너레이터 구조
 ```
