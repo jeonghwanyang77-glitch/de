@@ -101,7 +101,7 @@ mysql> show tables;
     - 구성 => 테라폼 구성 (인프라 구성)
 
 # 로그 생성기
-- 로그 포맷
+## 로그 포맷
 ```
 {
   "schema_version": "1.0",
@@ -127,4 +127,41 @@ mysql> show tables;
   },
   "data": {... domain specific ...}  <- 도메인별로 커스텀 구성
 }
+```
+
+## 도메인별 이벤트
+| DOMAIN | 주요 이벤트 예시 |
+|---|---|
+| `ecommerce` | product_view, search, add_to_cart, checkout, order_created, payment_completed |
+| `finance` | account_login, balance_inquiry, card_payment, transfer, deposit, withdrawal |
+| `smartfactory` | sensor_reading, equipment_state, quality_inspection, alarm, maintenance_event |
+| `game` | login, session_heartbeat, match_started, match_finished, item_purchase, quest_completed |
+
+## 로그 발생
+- 고려 사항
+    - 실제 샘플 데이터, 발생 빈도등 상황 사전에 인지하면 유리(실제적 데이터 구성)
+    - 시간대별 가중치
+    - 평일/주말 가중치
+    - 간혈적 부스터 발생(트래픽 상승)
+- 예
+    - 이커머스 : 점심/저녁 시간대 트래픽 증가, 주말 감소
+    - 금융 : 평일 주간 시간 증가, 주말 감소
+    - 팩토리 : 24시간 일정
+    - 게임 : 저녁/야간 피크, 주말 증가세
+    - 이런 트래픽은 2배, 3배등 설정하면 가중처리 필요
+
+## 오염 데이터
+- 비율 지정 => 3% 비율로 생산등 구성 가능
+- 오염 유형
+```
+missing_field
+null_required
+wrong_type
+invalid_timestamp
+numeric_outlier
+invalid_enum
+negative_latency
+duplicate
+malformed_json
+...
 ```
