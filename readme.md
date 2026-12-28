@@ -167,9 +167,9 @@ L generator
 ```
 
 # 인프라 구성
-- variables.tf    : 리전, 프로젝트명, ...
-- version.tf      : 버전
-- provider.tf     : 공급자(aws)
+- [*]variables.tf    : 리전, 프로젝트명, ...
+- [v]version.tf      : 버전
+- [v]provider.tf     : 공급자(aws)
 - locals.tf       : 반복 데이터, 가공값
 - vpc.tf          : 네트워크
 - sg.tf           : 보안그룹
