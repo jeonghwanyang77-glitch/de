@@ -110,17 +110,38 @@ File/Batch         AWS Stream       Event Stream
 - 간략
 ```
 Fargate(python+ecs등) -> Kinesis -> firehose -> S3(Bronze Layer)
-```
 
 # 스크립트
 - run-local.bat|sh
   - 로컬 PC에서 로그 생성
-```
 
 # 구동
 # cmd
 .\scripts\run-local.bat [domain] [duration] [rps] [corruption] [output] [time_scale]
 ./scripts/run-local.sh [domain] [duration] [rps] [corruption] [output] [time_scale]
 
-# 샘플 (금융, 60초동안 발생, 초당 5건 발생, 오염데이터 2% 발생, 출력은 both, 스케일 1)
+# 샘플 (금융, 60초동안 발생, 초당 5건 발생, 오염데이터 2% 발생, 출력은 both(표준출력, 파일), 스케일 1)
 .\scripts\run-local.bat finance 60 5 0.02 both 1
+
+# 로그 제너레이터 구조
+```
+/
+L generator
+  L app                   # 실제 제너레이터 구성코드
+    L domains
+      L __init__.py
+      L ecommerce.py      # 이커머스 도메인 제너레이터
+      L finance.py        # 금융 도메인 제너레이터
+      L game.py           # 게임 도메인 제너레이터
+      L smartfactory.py   # 스마트팩토리 도메인 제너레이터
+
+    L main.py             # 전체 실행, 제어 담당, 엔트리포인트
+    L config.py           # 환경변수, 설정등 관리 담당
+    L common.py           # 공통 로그 필드 생성
+    L corruption.py       # 오염 데이터 생성
+    L traffic.py          # 데이터 발생 속도 제어
+    L output.py           # 데이터 출력 및 전송 -> 파이프 연결
+
+  L Dockerfile            # 이미지 구성을 위한 도커파일
+  L requirements.txt      # 설치 패키지
+```
