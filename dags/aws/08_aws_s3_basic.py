@@ -15,7 +15,7 @@ from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 # 2. 전역변수
 KST = pendulum.timezone("Asia/Seoul") # 한국 표준시
 # aws 관련 상수 정의
-AWS_CONN_ID = "aws_dafault"           # airflow에서 aws 연동 시 필요한 커넥션 정보
+AWS_CONN_ID = "aws_default"           # airflow에서 aws 연동 시 필요한 커넥션 정보
 BUCKET_NAME = "ai-cp2-08-bk"          # 대상 s3에 버킷(글로벌 네임스페이스이므로 고유한 이름)
 UPLOAD_FILE_NAME = "costs.csv"        # 업로드 파일명
 LOCAL_PATH = f"/opt/airflow/dags/data/{UPLOAD_FILE_NAME}" # 컨테이너 내부 파일 실경로
