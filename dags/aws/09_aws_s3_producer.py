@@ -36,8 +36,6 @@ LOCAL_PATH = f"{DATA_PATH}/{UPLOAD_FILE_NAME}" # 컨테이너 내부 파일 실�
         tags         = ["s3", "aws", "producer"] # 수정
 )
 def aws_s3_producer():
-    hook = S3Hook(aws_conn_id=AWS_CONN_ID) # s3 연결 객체 생성
-
     # 3-1. TASK 선언 및 생성
     # 데이터 생성 -> 임의로 구성(일종의 제너레이터, 미니멈)
     @task.bash
