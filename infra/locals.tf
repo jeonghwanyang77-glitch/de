@@ -3,18 +3,18 @@ locals {
   # 앞에서부터 사용가능한 az를 선택함
   # 개수는 변수에서 설정
   availability_zones = slice(
-    data.aws_availability_zones.available, # 사용가능한 az 목록
+    data.aws_availability_zones.available.names, # 사용가능한 az 목록
     0,
     length(var.public_subnet_cidrs)
   )
 
   # 필요한 이름 설정
   # ECR 클러스터명
-  cluster_name    = "${var.project_name}-cluster"
+  cluster_name = "${var.project_name}-cluster"
   # Fargate 작업 시 task명
-  task_family     = "${var.project_name}-task"
+  task_family = "${var.project_name}-task"
   # ECR 저장소명
   repository_name = "${var.project_name}-repo"
   # Cloudwatch의 로그그룹
-  log_group_name  = "/ecs/${var.project_name}"
+  log_group_name = "/ecs/${var.project_name}"
 }
