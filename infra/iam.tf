@@ -6,7 +6,6 @@ data "aws_iam_policy_document" "ecs_tasks_assume" {
   statement {
     effect  = "Allow" # 허가
     actions = ["sts:AssumeRole"]
-    # EKS 서비스에서만 해당 역활을 사용하도록 허가
     principals {
       type        = "Service"
       identifiers = ["ecs-tasks.amazonaws.com"]
@@ -32,7 +31,6 @@ data "aws_iam_policy_document" "firehose_assume" {
   statement {
     effect  = "Allow" # 허가
     actions = ["sts:AssumeRole"]
-    # EKS 서비스에서만 해당 역활을 사용하도록 허가
     principals {
       type        = "Service"
       identifiers = ["firehose.amazonaws.com"]
@@ -44,3 +42,46 @@ resource "aws_iam_role" "firehose_role" {
   name               = "${var.project_name}-firehose-role"
   assume_role_policy = data.aws_iam_policy_document.firehose_assume.json
 }
+
+# firehose는 입력으로 kinesis(로 부터 읽고), 출력으로 s3(에게 저장/전송), 권한
+data "aws_iam_policy_document" "kinesis_firehose_s3_policy" {
+  # kinesis 읽기 권한
+  statement {
+    effect = "Allow" # 허가
+    actions = [
+      "kinesis:DescribeStream",
+      "kinesis:GetShardIterator",
+      "kinesis:GetRecords",
+      "kinesis:ListShards"
+    ]
+    resources = [
+      # 특정 리소스에 대해서만 권한 부여
+      aws_kinesis_stream.logs.arn
+    ]
+  }
+
+  # s3 쓰기 권한
+  statement {
+    effect = "Allow" # 허가
+    actions = [
+      "s3:AbortMultipartUpload",
+      "s3:GetBucketLocation",
+      "s3:ListBucket",
+      "s3:PutObject"
+    ]
+    resources = [
+      # 해당 버킷에만 쓰기 권한 부여
+      aws_s3_bucket.data.arn,
+      "${aws_s3_bucket.data.arn}/*" # 해당 버킷 이하 모든 경로
+    ]
+  }
+}
+
+# firehose_role에 kinesis_firehose_s3_policy를 연결하여 해당 role이 모두 사용할 수 있도록 구성
+resource "aws_iam_role_policy" "firehose" {
+  name   = "${var.project_name}-kinesis-firehose-s3-policy"
+  role   = aws_iam_role.firehose_role.id
+  policy = data.aws_iam_policy_document.kinesis_firehose_s3_policy.json
+}
+
+# ecs task -> kinesis 로그 전송 role.policy 추가(쓰기권한)
