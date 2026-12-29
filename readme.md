@@ -195,3 +195,15 @@ L generator
   - ECR 로그인
   - Docker를 이용하여 이미지 Build
   - ECR에 태그 latest인 이미지를 push
+
+# 로그 발생
+```
+.\scripts\run-generator.bat [domain] [duration] [rps] [corruption] [output] [time_scale]
+./scripts/run-generator.sh [domain] [duration] [rps] [corruption] [output] [time_scale]
+```
+
+# 삭제(위치에 따라 명령 옵션 조절)
+```
+  # ~/infra 에서 아래 명령
+  terraform destroy
+```
