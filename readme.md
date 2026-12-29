@@ -183,5 +183,8 @@ L generator
 - 조건
   - 로컬PC에서 .\scripts\run-local.bat 구동 테스트 OK
   - 인프라 구성 plan OK
-- 세팅
-  - 
+- 세팅(프로젝트 루트에서 진행)
+  ```
+    .\scripts\setup.bat
+    ./scripts/setup.sh
+  ```
