@@ -31,8 +31,8 @@ resource "aws_kinesis_firehose_delivery_stream" "logs" {
     # bronze/year=2026/month=12/day=29/hour=14/... => 열기반 검색, 데이터 추출 가능
     # athena등 다양한 열검색 엔진 사용에 유용
     prefix = "bronze/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
-    # s3 버킷 오류 접두사
-    error_output_prefix = 
+    # s3 버킷 오류 접두사 -> 컨셉 : 브론즈/실버/골드등 나누지 않고 구성
+    error_output_prefix = "error/!{firehose:error-output-type}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
   }
 
   # 의존성
