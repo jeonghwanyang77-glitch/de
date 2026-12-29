@@ -188,3 +188,10 @@ L generator
     .\scripts\setup.bat
     ./scripts/setup.sh
   ```
+  - terraform init
+  - terraform apply
+    - ecr repository 생성
+    - ecs/fargate 관련 이프라 구성
+  - ECR 로그인
+  - Docker를 이용하여 이미지 Build
+  - ECR에 태그 latest인 이미지를 push
