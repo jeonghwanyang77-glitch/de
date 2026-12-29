@@ -198,8 +198,12 @@ L generator
 
 # 로그 발생
 ```
-.\scripts\run-generator.bat [domain] [duration] [rps] [corruption] [output] [time_scale]
-./scripts/run-generator.sh [domain] [duration] [rps] [corruption] [output] [time_scale]
+.\scripts\run-generator.bat [domain] [duration] [rps] [corruption] [task_count] [region] [time_scale]
+./scripts/run-generator.sh [domain] [duration] [rps] [corruption] [task_count] [region] [time_scale]
+```
+- 샘플
+```
+.\scripts\run-generator.bat ecommerce 10 5 0.01 1 ap-northeast-2 1
 ```
 
 # 삭제(위치에 따라 명령 옵션 조절)
