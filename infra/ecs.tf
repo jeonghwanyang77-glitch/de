@@ -19,4 +19,16 @@ resource "aws_ecs_task_definition" "generator" {
   # awsvpc : task마다 독립적인 ENI, private IP, SG등을 할당 => 고유하게 작동 <- fargate는 이것만 지원
   # none   : 네트워크 사용 x
   network_mode = "awsvpc"
+
+  # 컴퓨팅 용량 지정
+  cpu    = tostring(var.task_cpu)
+  memory = tostring(var.task_memory)
+
+  execution_role_arn = 
+
+  runtime_platform {
+    
+  }
+
+  container_definitions = jsonencode()
 }

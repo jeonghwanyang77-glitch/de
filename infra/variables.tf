@@ -22,8 +22,22 @@ variable "public_subnet_cidrs" {
   description = "AZ 가용영역 2개로 지정"
   type        = list(string)
 }
+
 variable "log_retention_days" {
   default     = 7
   description = "로그 저장기간. 이후 자동삭제"
   type        = number
+}
+
+# fargate 컴퓨팅 옵션
+variable "task_cpu" {
+  default = 512
+  description = "0.5 vCPU"
+  type = number
+}
+
+variable "task_memory" {
+  default = 1024
+  description = "Mib"
+  type = number
 }
