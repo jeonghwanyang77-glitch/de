@@ -9,7 +9,7 @@
 - 데이터를 모와서(시간 기준, 용량 기준) 한번에 s3로 저장 -> firehose 활용
 - Streaming Ingestion
 - 발전 방향
-    - [v]현재 : loggen -> kinesis -> firehose(버퍼링/포맷팅(jsonl|parquet|ice,...)) -> s3
+    - 현재 : loggen -> kinesis -> firehose(버퍼링/포맷팅(jsonl|parquet|ice,...)) -> s3
     - 발전 : loggen -> kinesis -> flink(대용량 실시간 전처리) or lambda -> kinesis -> firehose -> s3
 
 # 목표시스템
@@ -44,3 +44,22 @@
         - 모델 학습용, 데이터 분석용, 대시보드(관제)용, 보고서기반(의사결정을 위한)등, ...
         - athena, opensearch, pandas/polars/spark => lamdba, spark(emr)등 서비스 활용
 
+# 인프라구성(업데이트)
+```
+- 기존 => 관련된 인프라 요소 수정
+    - variables.tf
+    - version.tf
+    - provider.tf
+    - locals.tf
+    - vpc.tf
+    - sg.tf
+    - iam.tf
+    - logs.tf
+    - ecr.tf
+    - ecs.tf
+    - output.tf
+- 추가
+    - kinesis.tf
+    - firehose.tf
+    - s3.tf
+```
