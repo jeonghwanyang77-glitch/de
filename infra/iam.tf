@@ -85,3 +85,30 @@ resource "aws_iam_role_policy" "firehose" {
 }
 
 # ecs task -> kinesis 로그 전송 role, policy 추가(쓰기권한)
+# ecs-tasks 전체 권한을 가진 role
+resource "aws_iam_role" "ecs_task_kinesis" {
+  name               = "${var.project_name}-ecs-task-kinesis"
+  assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
+}
+
+# kinesis의 데이터를 put하는 권한 획득
+data "aws_iam_policy_document" "ecs_task_kinesis" {
+  # kinesis 쓰기 권한
+  statement {
+    effect = "Allow" # 허가
+    actions = [
+      "kinesis:PutRecords",
+      "kinesis:PutRecord"
+    ]
+    resources = [
+      # 특정 리소스에 대해서만 권한 부여
+      aws_kinesis_stream.logs.arn
+    ]
+  }
+}
+
+resource "aws_iam_role_policy" "ecs_task_kinesis" {
+  name   = "${var.project_name}-kinesis-write"
+  role   = aws_iam_role.ecs_task_kinesis.id
+  policy = data.aws_iam_policy_document.ecs_task_kinesis.json
+}
