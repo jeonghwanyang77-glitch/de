@@ -20,5 +20,5 @@ locals {
 
   # [브론즈 추가] kinesis 이름
   kinesis_stream_name = "${var.project_name}-kinesis"
-  firehose_name = "${var.project_name}-firehose"
+  firehose_name       = "${var.project_name}-firehose"
 }

@@ -53,13 +53,13 @@
     - [v]locals.tf     # 4. 수정/추가
     - [v]vpc.tf
     - [v]sg.tf
-    - iam.tf           # 수정/추가(firehose 관련, ecs task -> kinesis put)
+    - iam.tf           # 5. 수정/추가(firehose 관련, ecs task -> kinesis put)
     - [v]logs.tf
     - [v]ecr.tf
     - ecs.tf           # 수정/추가
     - output.tf        # 수정/추가
 - 추가
-    - kinesis.tf       # 신규 구성
+    - [v]kinesis.tf    # 3. 신규 구성
     - firehose.tf
     - [v]s3.tf         # 2. 신규 구성
 ```
