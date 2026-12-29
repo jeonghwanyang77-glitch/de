@@ -84,4 +84,4 @@ resource "aws_iam_role_policy" "firehose" {
   policy = data.aws_iam_policy_document.kinesis_firehose_s3_policy.json
 }
 
-# ecs task -> kinesis 로그 전송 role.policy 추가(쓰기권한)
+# ecs task -> kinesis 로그 전송 role, policy 추가(쓰기권한)
