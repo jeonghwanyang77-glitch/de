@@ -129,6 +129,7 @@ flink-logs.tf         # flink cloudwatch 로그 관리
 ```
 
 # flink 앱 구성
+## 구성
 ```
 flink/
 L app
@@ -138,4 +139,23 @@ L app
                     # 거의 지연없이 실시간 전처리하여 전송
 L target            # 빌드 후(스크립트 제공) 앱을 묶어서 zip으로 생성
     L *.zip         # s3에 업로드되고 실행 시 flink에서 구동됨
+L assembly
+    L assembly.xml  # flink 앱(zip) 성분 구성에 대한 정의
+L application_properties.json # 로컬 수행 시 input/output kinesis 설정 -> 인프라 구성 후 수정 대기
+L pom.xml           # 의존성 파일들을 다운로드가 필요하고,
+                    # 이에 대한 명세서 -> 이를 기반으로 다운로드 후 zip 패키징함
+```
+
+## 빌드
+- 1차 빌드 구성, 인프라 구성 후 kinesis arn 변경 후 다시 빌드 수행
+- 사전 설치 프로그램 필요
+```
+# java
+winget search Microsoft.OpenJDK
+winget install Microsoft.OpenJDK.11
+--- 설치 후
+java -version
+
+
+# maven
 ```
