@@ -1,7 +1,7 @@
 # [실버 추가] flink 관련 권한, 실버/리젝등 관련된 firehose 관련 역할/권한
 
 # 실버 레이어의 정상 데이터용
-data "aws_iam_policy_document" "firehose_assume" {
+data "aws_iam_policy_document" "firehose_silver_assume" {
   statement {
     effect  = "Allow" # 허가
     actions = ["sts:AssumeRole"]
@@ -12,12 +12,12 @@ data "aws_iam_policy_document" "firehose_assume" {
   }
 }
 
-resource "aws_iam_role" "firehose_role" {
-  name               = "${var.project_name}-firehose-role"
-  assume_role_policy = data.aws_iam_policy_document.firehose_assume.json
+resource "aws_iam_role" "silver_firehose_role" {
+  name               = "${var.project_name}-silver-firehose-role"
+  assume_role_policy = data.aws_iam_policy_document.firehose_silver_assume.json
 }
 
-data "aws_iam_policy_document" "kinesis_firehose_s3_policy" {
+data "aws_iam_policy_document" "silver_policy" {
   statement {
     effect = "Allow" # 허가
     actions = [
@@ -49,14 +49,14 @@ data "aws_iam_policy_document" "kinesis_firehose_s3_policy" {
   }
 }
 
-resource "aws_iam_role_policy" "firehose" {
-  name   = "${var.project_name}-kinesis-firehose-s3-policy"
-  role   = aws_iam_role.firehose_role.id
-  policy = data.aws_iam_policy_document.kinesis_firehose_s3_policy.json
+resource "aws_iam_role_policy" "firehose_silver" {
+  name   = "${var.project_name}-silver-policy"
+  role   = aws_iam_role.silver_firehose_role.id
+  policy = data.aws_iam_policy_document.silver_policy.json
 }
 
 # 실버 레이어의 비정상 데이터용(반복)
-data "aws_iam_policy_document" "firehose_assume" {
+data "aws_iam_policy_document" "firehose_rejected_assume" {
   statement {
     effect  = "Allow" # 허가
     actions = ["sts:AssumeRole"]
@@ -67,12 +67,12 @@ data "aws_iam_policy_document" "firehose_assume" {
   }
 }
 
-resource "aws_iam_role" "firehose_role" {
-  name               = "${var.project_name}-firehose-role"
-  assume_role_policy = data.aws_iam_policy_document.firehose_assume.json
+resource "aws_iam_role" "rejected_firehose_role" {
+  name               = "${var.project_name}rejected-firehose-role"
+  assume_role_policy = data.aws_iam_policy_document.firehose_rejected_assume.json
 }
 
-data "aws_iam_policy_document" "kinesis_firehose_s3_policy" {
+data "aws_iam_policy_document" "rejected_policy" {
   statement {
     effect = "Allow" # 허가
     actions = [
@@ -104,8 +104,8 @@ data "aws_iam_policy_document" "kinesis_firehose_s3_policy" {
   }
 }
 
-resource "aws_iam_role_policy" "firehose" {
-  name   = "${var.project_name}-kinesis-firehose-s3-policy"
-  role   = aws_iam_role.firehose_role.id
-  policy = data.aws_iam_policy_document.kinesis_firehose_s3_policy.json
+resource "aws_iam_role_policy" "firehose_rejected" {
+  name   = "${var.project_name}-rejected-policy"
+  role   = aws_iam_role.rejected_firehose_role.id
+  policy = data.aws_iam_policy_document.rejected_policy.json
 }
