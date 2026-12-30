@@ -82,6 +82,8 @@
         - 코드를 외부에서 작성(라이브러리(패키지) 추가) -> 업로드
         - 언어 : 자바, 파이썬, node등 ...
     - 실시간 처리 필요 없다면 -> airflow를 사용하여 pandas/polars/spark로 처리
+        - airflow
+        - aws step function
 
 # 데이터 레이크(저장소 관점)
 - 데이터, 소스코드(flink앱, lambda앱, spark앱, 파이썬 코드)
@@ -124,4 +126,16 @@ s3.tf
 flink.tf              # flink 어플리케이션 구성
 [*]flink-iam.tf          # 권한(flink, firehose, kinesis), 역할
 flink-logs.tf         # flink cloudwatch 로그 관리
+```
+
+# flink 앱 구성
+```
+flink/
+L app
+    L main.py       # 엔트리포인트(실행 메인), 브론즈 레이어 kinesis 읽기
+    L transform.py  # 데이터 클리닝, 약간의 전처리, 오류데이터 분류
+                    # -> 실버 kinesis/rejected kinesis 전송
+                    # 거의 지연없이 실시간 전처리하여 전송
+L target            # 빌드 후(스크립트 제공) 앱을 묶어서 zip으로 생성
+    L *.zip         # s3에 업로드되고 실행 시 flink에서 구동됨
 ```
