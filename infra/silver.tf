@@ -20,7 +20,7 @@ resource "aws_kinesis_firehose_delivery_stream" "silver" {
 
   extended_s3_configuration {
     bucket_arn         = aws_s3_bucket.data.arn
-    role_arn           = aws_iam_role.silver_firehose_role
+    role_arn           = aws_iam_role.silver_firehose_role.arn
     buffering_size     = var.firehose_buffer_size
     buffering_interval = var.firehose_buffer_interval
     # parquet 형식, 압축 Snappy => glue 연동되어서 처리
