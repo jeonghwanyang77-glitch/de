@@ -81,7 +81,7 @@ data "aws_iam_policy_document" "firehose_rejected_assume" {
 }
 
 resource "aws_iam_role" "rejected_firehose_role" {
-  name               = "${var.project_name}-rejected-firehose-role"
+  name               = "${var.project_name}-firehose-rejected-role"
   assume_role_policy = data.aws_iam_policy_document.firehose_rejected_assume.json
 }
 
@@ -90,13 +90,14 @@ data "aws_iam_policy_document" "rejected_policy" {
     effect = "Allow" # 허가
     actions = [
       "kinesis:DescribeStream",
+      "kinesis:DescribeStreamSummary",
       "kinesis:GetShardIterator",
       "kinesis:GetRecords",
       "kinesis:ListShards"
     ]
     resources = [
       # 특정 리소스에 대해서만 권한 부여
-      aws_kinesis_stream.logs.arn
+      aws_kinesis_stream.rejected.arn
     ]
   }
 
@@ -115,10 +116,11 @@ data "aws_iam_policy_document" "rejected_policy" {
       "${aws_s3_bucket.data.arn}/*" # 해당 버킷 이하 모든 경로
     ]
   }
+  # 오류 데이터는 원본 혹은 압축하여 저장(형태 변환 x) -> glue 미사용
 }
 
 resource "aws_iam_role_policy" "firehose_rejected" {
-  name   = "${var.project_name}-rejected-policy"
+  name   = "${var.project_name}-firehose-rejected-policy"
   role   = aws_iam_role.rejected_firehose_role.id
   policy = data.aws_iam_policy_document.rejected_policy.json
 }
