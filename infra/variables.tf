@@ -153,7 +153,7 @@ variable "flink_parallelism" {
 # kinesis 샤드 4 => flink 병렬 8 : 사용하지 않는 상태 존재함(낭비)
 variable "flink_parallelism_per_kpu" {
   default     = 1
-  description = ""
+  description = "KPU(kinesis Processing Unit) 하나당 paralel task 수 설정"
   type        = number
 }
 
