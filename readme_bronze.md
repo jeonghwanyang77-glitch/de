@@ -19,11 +19,11 @@
                                         │   운영/디버깅
   `Fargate(ECS task) log generator` ────┤
                                         │
-                                        └→ Kinesis
+                                        └→ Kinesis : 실시간 데이터를 전달(성능은 샤드의 수 조정, 프로비저닝 모드)
                                              │
                                              │
                                              ↓
-                                          Firehose
+                                          Firehose : 버퍼구성 => s3에게 put
                                              ↓
                                              S3 : bronze layer (메달리온 아킥텍처 기반)
 ```
@@ -79,3 +79,19 @@
         - 출력의 방향을 kinesis 추가
     - main.py
         - 매개변수 조정
+
+# 절차
+```
+# 세팅 (인프라 구성 완료)
+.\scripts\setup.bat
+
+# 로그 발생
+.\scripts\run-generator.bat ecommerce 10 5 0.01 1 ap-northeast-2 1
+
+# 데이터 파이프라인 흐름 대시보드 확인(KINESIS, FIREHOSE : 모니터링)
+
+# 로그 확인(S3에 적재된 파일, 파티션, 다운로드 압축해제 후 실제내용 확인)
+- 파티션 : 버킷/bronze/year=2026/month=12/day=29/hour=15
+- 실시간 로그 확인(cloudwatch 기준)
+aws logs tail "/ecs/ai-cp2-08-loggen" --follow --region "ap-northeast-2"
+```
