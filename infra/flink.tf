@@ -143,5 +143,5 @@ resource "aws_kinesisanalyticsv2_application" "silver" {
     aws_s3_object.flink_app
   ]
 
-  # service_execution_role = ""
+  service_execution_role = aws_iam_role.flink.arn
 }
