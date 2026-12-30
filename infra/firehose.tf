@@ -32,7 +32,7 @@ resource "aws_kinesis_firehose_delivery_stream" "logs" {
     # athena등 다양한 열검색 엔진 사용에 유용
     prefix = "bronze/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
     # s3 버킷 오류 접두사 -> 컨셉 : 브론즈/실버/골드등 나누지 않고 구성
-    error_output_prefix = "error/!{firehose:error-output-type}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
+    error_output_prefix = "error/bronze/!{firehose:error-output-type}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
   }
 
   # 의존성
