@@ -38,86 +38,88 @@ resource "aws_kinesisanalyticsv2_application" "silver" {
   application_configuration {
     # 스냅샷 사용 x
     application_snapshot_configuration {
-        snapshots_enabled = false
+      snapshots_enabled = false
     }
 
     # 코드, 앱의 실제 위치등(버킷, 키)
     application_code_configuration {
-        code_content {
+      code_content {
         s3_content_location {
-            bucket_arn = aws_s3_bucket.data.arn
-            file_key   = aws_s3_object.flink_app.key
+          bucket_arn = aws_s3_bucket.data.arn
+          file_key   = aws_s3_object.flink_app.key
         }
-        }
-        # 코드의 타입(형식)
-        code_content_type = "ZIPFILE"
+      }
+      # 코드의 타입(형식)
+      code_content_type = "ZIPFILE"
     }
 
     environment_properties {
-        # application_properties.json에 설정된 id와 동일해야 함
-        # kinesis 설정
-        # 입력에 대한 구성
-        property_group {
+      # application_properties.json에 설정된 id와 동일해야 함
+      # kinesis 설정
+      # 입력에 대한 구성
+      property_group {
         property_group_id = "InputStream0"
 
         property_map = {
-            # 브론즈쪽의 kinesis arn
-            "stream.arn"                 = aws_kinesis_stream.logs.arn
-            # 리전
-            "aws.region"                 = var.aws_region
-            # 현재는 flink 가동 후에 유입된 데이터만 처리하겠다
-            "flink.source.init.position" = var.flink_source_init_position
+          # 브론즈쪽의 kinesis arn
+          "stream.arn" = aws_kinesis_stream.logs.arn
+          # 리전
+          "aws.region" = var.aws_region
+          # 현재는 flink 가동 후에 유입된 데이터만 처리하겠다
+          "flink.source.init.position" = var.flink_source_init_position
         }
-        }
+      }
 
-        property_group {
+      # 출력원 구성
+      # 정상 데이터에 대한 실버 kinesis 전송
+      property_group {
         property_group_id = "OutputStream0"
 
         property_map = {
-            "stream.arn" = aws_kinesis_stream.silver.arn
-            "aws.region" = var.aws_region
+          "stream.arn" = aws_kinesis_stream.silver.arn
+          "aws.region" = var.aws_region
         }
-        }
-
-        property_group {
+      }
+      # 비정상 데이터에 대한 rejected kinesis 전송
+      property_group {
         property_group_id = "RejectStream0"
 
         property_map = {
-            "stream.arn" = aws_kinesis_stream.rejected.arn
-            "aws.region" = var.aws_region
+          "stream.arn" = aws_kinesis_stream.rejected.arn
+          "aws.region" = var.aws_region
         }
-        }
+      }
 
-        property_group {
+      property_group {
         property_group_id = "kinesis.analytics.flink.run.options"
 
         property_map = {
-            "python"  = "main.py"
-            "jarfile" = "lib/pyflink-dependencies.jar"
-            "pyFiles" = "transform.py"
+          "python"  = "main.py"
+          "jarfile" = "lib/pyflink-dependencies.jar"
+          "pyFiles" = "transform.py"
         }
-        }
+      }
     }
 
     flink_application_configuration {
-        checkpoint_configuration {
+      checkpoint_configuration {
         configuration_type = "DEFAULT"
-        }
+      }
 
-        monitoring_configuration {
+      monitoring_configuration {
         configuration_type = "CUSTOM"
         log_level          = "INFO"
         metrics_level      = "APPLICATION"
-        }
+      }
 
-        parallelism_configuration {
+      parallelism_configuration {
         configuration_type   = "CUSTOM"
         auto_scaling_enabled = true
         parallelism          = var.flink_parallelism
         parallelism_per_kpu  = var.flink_parallelism_per_kpu
-        }
+      }
     }
-    }
+  }
 
   cloudwatch_logging_options {
     
