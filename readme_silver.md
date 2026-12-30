@@ -146,7 +146,7 @@ L pom.xml           # 의존성 파일들을 다운로드가 필요하고,
                     # 이에 대한 명세서 -> 이를 기반으로 다운로드 후 zip 패키징함
 ```
 
-## 빌드
+## 빌드전 준비
 - 1차 빌드 구성, 인프라 구성 후 kinesis arn 변경 후 다시 빌드 수행
 - 사전 설치 프로그램 필요
 ```
@@ -156,6 +156,20 @@ winget install Microsoft.OpenJDK.11
 --- 설치 후
 java -version
 
+## 윈도우 설정
+- JAVA_HOME
+- C:\Program Files\Microsoft\jdk-11.0.33.102-hotspot\
 
 # maven
+# https://maven.apache.org/download.cgi -> apache-maven-3.10.3-bin.zip 다운로드
+# C:\apache-maven-3.10.3 압축해제
+# C:\apache-maven-3.10.3\bin 환경변수 path 추가
+
+---
+mvn -version
+```
+
+## 빌드
+```
+.\scripts\build-flink.bat
 ```
