@@ -172,4 +172,8 @@ mvn -version
 ## 빌드
 ```
 .\scripts\build-flink.bat
+---
+flink
+L target
+    L flink-silver.zip
 ```
