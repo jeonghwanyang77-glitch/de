@@ -8,8 +8,8 @@ locals {
 
   # flink 관련
   flink_application_name = "${var.project_name}-silver-flink"
-  flink_log_group_name = "/aws/kinesis-analytics/${var.project_name}-silver-flink"
-  flink_log_stream_name = "${var.project_name}-kinesis-analytics-log-stream"
+  flink_log_group_name   = "/aws/kinesis-analytics/${var.project_name}-silver-flink"
+  flink_log_stream_name  = "${var.project_name}-kinesis-analytics-log-stream"
 }
 
 # flink app -> s3에 위치
@@ -98,7 +98,7 @@ resource "aws_kinesisanalyticsv2_application" "silver" {
 
         property_map = {
           # flink 앱에 대한 엔트리포인트
-          "python"  = "main.py"
+          "python" = "main.py"
           # pyflink에서 kinesis 접근 시 필요한 라이브러리 명시
           "jarfile" = "lib/pyflink-dependencies.jar"
           # 실제 변환 작업 시 관련해서 가져와야할 py 명시 -> 내부적으로 import하여 사용하게 됨
@@ -116,8 +116,8 @@ resource "aws_kinesisanalyticsv2_application" "silver" {
 
       # flink 로그 수집 수준(메트릭)
       monitoring_configuration {
-        configuration_type = "CUSTOM" # 직접 구성
-        log_level          = "INFO"   # 정보
+        configuration_type = "CUSTOM"      # 직접 구성
+        log_level          = "INFO"        # 정보
         metrics_level      = "APPLICATION" # 어플리케이션 레벨 설정
       }
 
@@ -138,10 +138,10 @@ resource "aws_kinesisanalyticsv2_application" "silver" {
 
   depends_on = [
     # 역할(권한을 가진)
-
+    aws_iam_role_policy.flink,
     # 앱 -> 실제 키
     aws_s3_object.flink_app
   ]
 
-  provider = 
+  # service_execution_role = ""
 }
