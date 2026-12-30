@@ -198,4 +198,7 @@ L target
 .\scripts\flink-start.bat
 # 중단
 .\scripts\flink-stop.bat
+
+# 로그 발생
+.\scripts\run-generator.bat smartfactory 300 10 0.3 1 ap-northeast-2 1
 ```
